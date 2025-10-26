@@ -10,7 +10,7 @@ const renderer = new UniversalTileRenderer(canvas, {
   zoomSpeed: 0.12,
   enableInertia: true,
   cacheSize: 400,
-  annotationPickTolerance: 12,
+  // annotationPickTolerance: 12, // removed, managed by EnhancedAnnotationManager
 });
 
 // External managers: annotations & performance monitor

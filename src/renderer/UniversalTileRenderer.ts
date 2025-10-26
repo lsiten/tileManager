@@ -10,7 +10,7 @@ export type RendererConfig = {
   zoomSpeed?: number;
   enableInertia?: boolean;
   cacheSize?: number;
-  annotationPickTolerance?: number;
+  // annotationPickTolerance?: number; // removed as unused
   debug?: boolean;
 };
 
@@ -38,7 +38,6 @@ export class UniversalTileRenderer extends EventEmitter {
       zoomSpeed: config.zoomSpeed ?? 0.1,
       enableInertia: config.enableInertia !== false,
       cacheSize: config.cacheSize ?? 100,
-      annotationPickTolerance: config.annotationPickTolerance ?? 10,
       debug: config.debug ?? false,
     };
 
