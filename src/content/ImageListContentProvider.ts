@@ -145,20 +145,22 @@ export class ImageListContentProvider implements ContentProvider {
     let yCursor = this.paddingTop;
     for (let i = 0; i < this.images.length; i++) {
       const { w: expW, h: expH } = this.getExpectedSize(this.images[i].src);
+      const w = this.images[i].width ?? expW;
+      const h = this.images[i].height ?? expH;
       const x = 0;
       const y = yCursor;
       this.imageYPositions[i] = y;
 
       const imgMinX = x;
-      const imgMaxX = x + expW;
+      const imgMaxX = x + w;
       const imgMinY = y;
-      const imgMaxY = y + expH;
+      const imgMaxY = y + h;
 
       // intersects viewport (with margin)
       const intersectsViewport = !(imgMaxX <= vpMinX || imgMinX >= vpMaxX || imgMaxY <= (vpMinY - marginY) || imgMinY >= (vpMaxY + marginY));
       if (intersectsViewport) this.visibleIndicesForFrame.push(i);
 
-      yCursor += expH + this.spacing;
+      yCursor += h + this.spacing;
       if (yCursor > vpMaxY + marginY) {
         break;
       }
